@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: >-
+  If you use this code, please cite it as below. The draw results themselves
+  are published by La Libanaise des Jeux (https://www.lldj.com); credit them
+  as the source of the data.
+type: software
+title: "Loto Libanais: every draw since 2002, updated automatically"
+authors:
+  - name: Hussein El Saadi
+repository-code: "https://github.com/husseinelsaadii/scrap-loto-libanais-data"
+license: MIT
+keywords:
+  - lottery
+  - lebanon
+  - probability
+  - statistics
+  - web-scraping
