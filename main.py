@@ -1,8 +1,8 @@
 """Update the Loto Libanais dataset and regenerate stats + README.
 
-    python main.py            # fetch new draws, rebuild everything
-    python main.py --full     # re-scrape every draw from 1 (slow, ~15 min)
-    python main.py --stats    # skip the network, only rebuild stats/README
+python main.py            # fetch new draws, rebuild everything
+python main.py --full     # re-scrape every draw from 1 (slow, ~15 min)
+python main.py --stats    # skip the network, only rebuild stats/README
 """
 
 import argparse

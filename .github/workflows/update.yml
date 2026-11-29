@@ -31,15 +31,23 @@ jobs:
           python-version: "3.12"
           cache: pip
 
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements-dev.txt
 
+      # If one draw page fails, keep going so the draws that did arrive can
+      # still be saved. The job is marked failed at the end.
       - name: Fetch new draws and rebuild stats
+        id: fetch
+        continue-on-error: true
         run: python main.py ${{ inputs.full && '--full' || '' }}
 
-      # Runs even if some draw failed, so one broken page can't block new
-      # draws from being saved. The job still shows as failed in that case.
+      # Gate: nothing is committed unless the data passes every check.
+      - name: Validate data
+        run: python validate.py
+
+      - name: Run tests
+        run: pytest
+
       - name: Commit changes
-        if: ${{ !cancelled() }}
         run: |
           if [ -z "$(git status --porcelain)" ]; then
             echo "No new draws."
@@ -51,3 +59,9 @@ jobs:
           git add -A
           git commit -m "data: draw ${latest}"
           git push
+
+      - name: Report failed draws
+        if: steps.fetch.outcome == 'failure'
+        run: |
+          echo "::error::Some draws could not be fetched. See the 'Fetch new draws' step."
+          exit 1
