@@ -1,0 +1,53 @@
+name: Update draws
+
+on:
+  schedule:
+    # Draws are Monday and Thursday evenings, Beirut time (UTC+2/+3).
+    - cron: "30 21 * * 1,4"  # same night, once results are usually online
+    - cron: "0 6 * * 2,5"    # catch-up run the next morning
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Re-scrape every draw from #1"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-draws
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Fetch new draws and rebuild stats
+        run: python main.py ${{ inputs.full && '--full' || '' }}
+
+      # Runs even if some draw failed, so one broken page can't block new
+      # draws from being saved. The job still shows as failed in that case.
+      - name: Commit changes
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No new draws."
+            exit 0
+          fi
+          latest=$(python -c "import json;d=json.load(open('stats/summary.json'))['latest_draw'];print(f\"#{d['draw_number']} ({d['date']})\")")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "data: draw ${latest}"
+          git push
