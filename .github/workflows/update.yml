@@ -36,7 +36,10 @@ jobs:
       - name: Fetch new draws and rebuild stats
         run: python main.py ${{ inputs.full && '--full' || '' }}
 
+      # Runs even if some draw failed, so one broken page can't block new
+      # draws from being saved. The job still shows as failed in that case.
       - name: Commit changes
+        if: ${{ !cancelled() }}
         run: |
           if [ -z "$(git status --porcelain)" ]; then
             echo "No new draws."
