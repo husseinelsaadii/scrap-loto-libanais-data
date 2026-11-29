@@ -1,0 +1,83 @@
+{
+  "latest_draw": {
+    "draw_number": 2470,
+    "date": "2026-11-26",
+    "numbers": [
+      5,
+      12,
+      15,
+      22,
+      29,
+      30
+    ],
+    "bonus": 31
+  },
+  "first_draw_date": "2002-09-12",
+  "draws": 2459,
+  "rows_in_raw_csv": 2470,
+  "source_duplicate_rows": [
+    {
+      "draw_number": 380,
+      "copy_of": "379",
+      "date": "17/08/2006"
+    },
+    {
+      "draw_number": 381,
+      "copy_of": "379",
+      "date": "17/08/2006"
+    },
+    {
+      "draw_number": 382,
+      "copy_of": "379",
+      "date": "17/08/2006"
+    },
+    {
+      "draw_number": 383,
+      "copy_of": "379",
+      "date": "17/08/2006"
+    },
+    {
+      "draw_number": 384,
+      "copy_of": "379",
+      "date": "17/08/2006"
+    },
+    {
+      "draw_number": 385,
+      "copy_of": "379",
+      "date": "17/08/2006"
+    },
+    {
+      "draw_number": 386,
+      "copy_of": "379",
+      "date": "17/08/2006"
+    },
+    {
+      "draw_number": 387,
+      "copy_of": "379",
+      "date": "17/08/2006"
+    },
+    {
+      "draw_number": 388,
+      "copy_of": "379",
+      "date": "17/08/2006"
+    },
+    {
+      "draw_number": 463,
+      "copy_of": "462",
+      "date": "07/05/2007"
+    },
+    {
+      "draw_number": 570,
+      "copy_of": "569",
+      "date": "15/05/2008"
+    }
+  ],
+  "possible_combinations": 5245786,
+  "repeated_combinations": 0,
+  "expected_repeated_pairs": 0.5761,
+  "probability_of_no_repeat_so_far": 0.562,
+  "draws_until_50pct_chance_of_a_repeat": 2697,
+  "chi_square": 50.308,
+  "chi_square_df": 41,
+  "chi_square_p_value": 0.1512
+}
