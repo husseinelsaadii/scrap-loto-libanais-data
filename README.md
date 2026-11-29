@@ -6,6 +6,7 @@ see what 20+ years of randomness looks like.
 
 <!-- HEADER:START -->
 [![Update draws](https://github.com/husseinelsaadii/scrap-loto-libanais-data/actions/workflows/update.yml/badge.svg)](https://github.com/husseinelsaadii/scrap-loto-libanais-data/actions/workflows/update.yml)
+[![CI](https://github.com/husseinelsaadii/scrap-loto-libanais-data/actions/workflows/ci.yml/badge.svg)](https://github.com/husseinelsaadii/scrap-loto-libanais-data/actions/workflows/ci.yml)
 ![Draws](https://img.shields.io/badge/draws-2%2C459-6366f1)
 ![Latest draw](https://img.shields.io/badge/latest_draw-%232470_%C2%B7_26_Nov_2026-f97316)
 ![Repeated combinations](https://img.shields.io/badge/repeated_combinations-0-22c55e)
@@ -138,6 +139,29 @@ removed draw numbers are listed in [`removed_duplicates.csv`](removed_duplicates
 the draw each one copies. If the site ever publishes another copy, the updater removes it and adds
 it to that file automatically.
 
+The source also shows **wrong dates for 10 draws in 2005–2006**. Nine have day and month swapped
+(draw 229 is listed as 02/07/2005, but it sits between the draws of 3 and 10 February, so it's
+really 07/02/2005), and one has a mistyped month. They're fixed through
+[`date_corrections.csv`](date_corrections.csv), which records the source date, the corrected date
+and the reason. Every corrected date lands on a Monday or Thursday, like the draws around it.
+
+## ✅ Quality checks
+
+Every push and pull request runs [CI](.github/workflows/ci.yml):
+
+- **Lint:** `ruff check` and `ruff format --check`.
+- **Tests:** `pytest` on Python 3.10, 3.12 and 3.13. The scraper is tested against fixed pages,
+  without network access: parsing, rejecting broken pages, duplicate removal, date corrections and
+  incremental updates. The maths is tested against textbook values.
+- **Data integrity:** [`validate.py`](validate.py) checks that draw numbers are unique with no
+  gaps, that each draw has 7 distinct balls in 1–42, that dates move forward, that no row is a copy
+  of another, and that the clean CSV and stats files match the raw data.
+- **Generated files in sync:** the README stats, chart and exports must match what
+  `python main.py --stats` produces.
+
+The scheduled updater runs the same validation and tests **before** it commits, so bad data never
+reaches `main`. Dependabot keeps the Actions and Python dependencies up to date.
+
 ## 🛠️ Run it yourself
 
 ```bash
@@ -147,7 +171,16 @@ python main.py --stats    # offline: rebuild stats and README from the CSV
 python main.py --full     # re-scrape all draws from #1 (slow, ~2,500 requests)
 ```
 
-Python 3.10+. The only dependencies are `requests` and `beautifulsoup4`.
+Python 3.10+. The only runtime dependencies are `requests` and `beautifulsoup4`.
+
+To work on the code, install the dev tools and run the same checks as CI:
+
+```bash
+pip install -r requirements-dev.txt
+ruff check . && ruff format --check .
+pytest
+python validate.py
+```
 
 ## ⚠️ Disclaimer
 

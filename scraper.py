@@ -19,8 +19,15 @@ MAX_BALL = 42
 
 RAW_CSV = Path("loto_results.csv")
 RAW_FIELDS = [
-    "draw_number", "date",
-    "ball1", "ball2", "ball3", "ball4", "ball5", "ball6", "ball7",
+    "draw_number",
+    "date",
+    "ball1",
+    "ball2",
+    "ball3",
+    "ball4",
+    "ball5",
+    "ball6",
+    "ball7",
     "url",
 ]
 
@@ -28,6 +35,10 @@ RAW_FIELDS = [
 # Kept on record so they are documented and not re-fetched on every run.
 REMOVED_CSV = Path("removed_duplicates.csv")
 REMOVED_FIELDS = ["draw_number", "date", "copy_of"]
+
+# Known wrong dates on the source pages (e.g. day and month swapped in 2005),
+# with the corrected date. Applied on every update, including --full.
+CORRECTIONS_CSV = Path("date_corrections.csv")
 
 DRAW_RE = re.compile(r"Draw\s+(\d+)\s+On\s+(\d{2}/\d{2}/\d{4})")
 
@@ -49,7 +60,7 @@ def _get(url, attempts=4):
                 return None
         except requests.RequestException as exc:
             last_exc = exc
-        time.sleep(2 ** i)
+        time.sleep(2**i)
     if last_exc:
         raise ScrapeError(f"{url}: {last_exc}")
     return None
@@ -121,6 +132,27 @@ def load_removed(path=REMOVED_CSV):
     return {int(r["draw_number"]): r for r in _read_csv(path)}
 
 
+def load_corrections(path=CORRECTIONS_CSV):
+    return {int(r["draw_number"]): r for r in _read_csv(path)}
+
+
+def apply_corrections(rows, corrections=None, log=print):
+    """Replace known-bad source dates with the corrected ones."""
+    corrections = load_corrections() if corrections is None else corrections
+    for r in rows:
+        fix = corrections.get(r["draw_number"])
+        if not fix or r["date"] == fix["date"]:
+            continue
+        if r["date"] == fix["source_date"]:
+            r["date"] = fix["date"]
+        else:
+            log(
+                f"  draw {r['draw_number']}: source date is now {r['date']}, "
+                f"expected {fix['source_date']}; correction not applied"
+            )
+    return rows
+
+
 def remove_duplicates(rows, removed=None):
     """Drop rows that exactly copy an earlier draw (same date and same 7 balls).
 
@@ -135,7 +167,10 @@ def remove_duplicates(rows, removed=None):
         key = (r["date"],) + tuple(r[f"ball{i}"] for i in range(1, 8))
         if key in seen:
             removed[r["draw_number"]] = {
-                "draw_number": r["draw_number"], "date": r["date"], "copy_of": seen[key]}
+                "draw_number": r["draw_number"],
+                "date": r["date"],
+                "copy_of": seen[key],
+            }
         else:
             seen[key] = r["draw_number"]
             kept.append(r)
@@ -154,8 +189,10 @@ def update(full=False, delay=0.3, log=print):
     have = {r["draw_number"] for r in rows} | set(removed)
     latest = latest_draw_number()
     missing = [n for n in range(1, latest + 1) if n not in have]
-    log(f"Latest draw on lldj.com: {latest}. In CSV: {len(rows)} "
-        f"(+{len(removed)} removed duplicates). To fetch: {len(missing)}.")
+    log(
+        f"Latest draw on lldj.com: {latest}. In CSV: {len(rows)} "
+        f"(+{len(removed)} removed duplicates). To fetch: {len(missing)}."
+    )
 
     new, failed = [], []
     for n in missing:
@@ -169,6 +206,7 @@ def update(full=False, delay=0.3, log=print):
             log(f"  draw {n} FAILED")
         time.sleep(delay)
 
+    apply_corrections(rows, log=log)
     rows, removed_now = remove_duplicates(rows, removed)
     for n in sorted(set(removed_now) - set(removed)):
         log(f"  draw {n} is a copy of draw {removed_now[n]['copy_of']}, removed")
