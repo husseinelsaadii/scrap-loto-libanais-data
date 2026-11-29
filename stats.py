@@ -8,7 +8,7 @@ from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
 
-from scraper import MAX_BALL, load_rows
+from scraper import MAX_BALL, load_removed, load_rows
 
 PICK = 6
 COMBOS = math.comb(MAX_BALL, PICK)  # 5,245,786
@@ -85,8 +85,6 @@ def draws_until_even_odds():
 def clean_draws(rows):
     out = []
     for r in sorted(rows, key=lambda r: r["draw_number"]):
-        if r.get("duplicate_of"):
-            continue
         main = sorted(r[f"ball{i}"] for i in range(1, 7))
         d = datetime.strptime(r["date"], "%d/%m/%Y").date()
         out.append({"draw": r["draw_number"], "date": d, "main": main, "bonus": r["ball7"]})
@@ -97,7 +95,7 @@ def compute(rows):
     raw_n = len(rows)
     draws = clean_draws(rows)
     n = len(draws)
-    dup_rows = [r for r in rows if r.get("duplicate_of")]
+    removed = load_removed()
 
     combos = Counter(tuple(d["main"]) for d in draws)
     repeats = {c: k for c, k in combos.items() if k > 1}
@@ -157,7 +155,7 @@ def compute(rows):
     return {
         "raw_rows": raw_n,
         "draws": n,
-        "duplicate_rows": [(r["draw_number"], r["duplicate_of"], r["date"]) for r in dup_rows],
+        "removed": sorted(removed.values(), key=lambda r: int(r["draw_number"])),
         "first": draws[0],
         "latest": latest,
         "years": round((latest["date"] - draws[0]["date"]).days / 365.25, 1),
@@ -209,9 +207,8 @@ def write_summary_json(s):
                         "numbers": latest["main"], "bonus": latest["bonus"]},
         "first_draw_date": s["first"]["date"].isoformat(),
         "draws": s["draws"],
-        "rows_in_raw_csv": s["raw_rows"],
-        "source_duplicate_rows": [{"draw_number": a, "copy_of": b, "date": d}
-                                  for a, b, d in s["duplicate_rows"]],
+        "removed_source_duplicates": [{"draw_number": int(r["draw_number"]), "copy_of": int(r["copy_of"]),
+                                       "date": r["date"]} for r in s["removed"]],
         "possible_combinations": s["combos"],
         "repeated_combinations": len(s["repeats"]),
         "expected_repeated_pairs": round(s["expected_repeats"], 4),

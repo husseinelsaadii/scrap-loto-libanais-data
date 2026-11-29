@@ -20,7 +20,7 @@ No scraping and no setup needed. Use the files directly:
 | File | What's in it |
 | --- | --- |
 | [`loto_results_clean.csv`](loto_results_clean.csv) | **Start here.** One row per real draw: ISO date, weekday, the 6 numbers sorted, bonus ball |
-| [`loto_results.csv`](loto_results.csv) | Raw mirror of the source site, in the original ball order, including the site's duplicated rows (flagged) |
+| [`loto_results.csv`](loto_results.csv) | Same draws in the source site's original ball order, with a link to each draw's page |
 | [`stats/number_frequency.csv`](stats/number_frequency.csv) | Per number: times drawn, expected, deviation, times as bonus, last seen, draws since |
 | [`stats/summary.json`](stats/summary.json) | Machine-readable headline stats and the latest draw |
 
@@ -133,9 +133,10 @@ On lldj.com, a few draw numbers show a **copy of a neighbouring result**: the sa
 all 7 balls identical. Draws 380–388 repeat draw 379 (17/08/2006), 463 repeats 462 (07/05/2007),
 and 570 repeats 569 (15/05/2008). They aren't real repeated draws.
 
-`loto_results.csv` keeps those rows so it mirrors the source exactly, and fills in the
-`duplicate_of` column with the original draw's number. `loto_results_clean.csv` and all the
-statistics leave them out.
+These copies are removed before export, so every row in the CSVs is a real, distinct draw. The
+removed draw numbers are listed in [`removed_duplicates.csv`](removed_duplicates.csv), along with
+the draw each one copies. If the site ever publishes another copy, the updater removes it and adds
+it to that file automatically.
 
 ## 🛠️ Run it yourself
 

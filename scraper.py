@@ -21,8 +21,13 @@ RAW_CSV = Path("loto_results.csv")
 RAW_FIELDS = [
     "draw_number", "date",
     "ball1", "ball2", "ball3", "ball4", "ball5", "ball6", "ball7",
-    "url", "duplicate_of",
+    "url",
 ]
+
+# Draw numbers dropped because the source shows a copy of another draw.
+# Kept on record so they are documented and not re-fetched on every run.
+REMOVED_CSV = Path("removed_duplicates.csv")
+REMOVED_FIELDS = ["draw_number", "date", "copy_of"]
 
 DRAW_RE = re.compile(r"Draw\s+(\d+)\s+On\s+(\d{2}/\d{2}/\d{4})")
 
@@ -84,55 +89,73 @@ def parse_draw(draw_no):
     if len(balls) != 7 or not all(1 <= b <= MAX_BALL for b in balls) or len(set(balls)) != 7:
         return None
 
-    row = {"draw_number": draw_no, "date": date_text, "url": url, "duplicate_of": ""}
+    row = {"draw_number": draw_no, "date": date_text, "url": url}
     row.update({f"ball{i + 1}": b for i, b in enumerate(balls)})
     return row
 
 
-def load_rows(path=RAW_CSV):
+def _read_csv(path):
     if not path.exists():
         return []
     with path.open(newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
+        return list(csv.DictReader(f))
+
+
+def _write_csv(path, fields, rows):
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore", lineterminator="\n")
+        w.writeheader()
+        w.writerows(sorted(rows, key=lambda r: int(r["draw_number"])))
+
+
+def load_rows(path=RAW_CSV):
+    rows = _read_csv(path)
     for r in rows:
         r["draw_number"] = int(r["draw_number"])
         for i in range(1, 8):
             r[f"ball{i}"] = int(r[f"ball{i}"])
-        r.setdefault("duplicate_of", "")
     return rows
 
 
-def mark_duplicates(rows):
-    """Flag rows that are copies of an earlier row (same date and same 7 balls).
+def load_removed(path=REMOVED_CSV):
+    return {int(r["draw_number"]): r for r in _read_csv(path)}
+
+
+def remove_duplicates(rows, removed=None):
+    """Drop rows that exactly copy an earlier draw (same date and same 7 balls).
 
     The source site fills a few draw numbers with a copy of a neighbouring
-    result (e.g. draws 379-388 all show the 17/08/2006 draw). Those rows are
-    kept so the CSV mirrors the source, but `duplicate_of` points at the
-    original and the statistics skip them.
+    result (e.g. draws 380-388 all show draw 379 from 17/08/2006). Only the
+    first row is kept; the copies are recorded in `removed`.
+    Returns (kept_rows, removed) where removed maps draw_number -> record.
     """
-    seen = {}
+    removed = dict(removed or {})
+    seen, kept = {}, []
     for r in sorted(rows, key=lambda r: r["draw_number"]):
         key = (r["date"],) + tuple(r[f"ball{i}"] for i in range(1, 8))
-        r["duplicate_of"] = seen.get(key, "")
-        seen.setdefault(key, r["draw_number"])
-    return rows
+        if key in seen:
+            removed[r["draw_number"]] = {
+                "draw_number": r["draw_number"], "date": r["date"], "copy_of": seen[key]}
+        else:
+            seen[key] = r["draw_number"]
+            kept.append(r)
+    return kept, removed
 
 
-def save_rows(rows, path=RAW_CSV):
-    rows = sorted(rows, key=lambda r: r["draw_number"])
-    with path.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=RAW_FIELDS, extrasaction="ignore", lineterminator="\n")
-        w.writeheader()
-        w.writerows(rows)
+def save_rows(rows, removed, path=RAW_CSV, removed_path=REMOVED_CSV):
+    _write_csv(path, RAW_FIELDS, rows)
+    _write_csv(removed_path, REMOVED_FIELDS, removed.values())
 
 
 def update(full=False, delay=0.3, log=print):
     """Fetch missing draws. Returns (rows, new_draw_numbers, failed_draw_numbers)."""
     rows = [] if full else load_rows()
-    have = {r["draw_number"] for r in rows}
+    removed = {} if full else load_removed()
+    have = {r["draw_number"] for r in rows} | set(removed)
     latest = latest_draw_number()
     missing = [n for n in range(1, latest + 1) if n not in have]
-    log(f"Latest draw on lldj.com: {latest}. In CSV: {len(have)}. To fetch: {len(missing)}.")
+    log(f"Latest draw on lldj.com: {latest}. In CSV: {len(rows)} "
+        f"(+{len(removed)} removed duplicates). To fetch: {len(missing)}.")
 
     new, failed = [], []
     for n in missing:
@@ -146,6 +169,8 @@ def update(full=False, delay=0.3, log=print):
             log(f"  draw {n} FAILED")
         time.sleep(delay)
 
-    mark_duplicates(rows)
-    save_rows(rows)
+    rows, removed_now = remove_duplicates(rows, removed)
+    for n in sorted(set(removed_now) - set(removed)):
+        log(f"  draw {n} is a copy of draw {removed_now[n]['copy_of']}, removed")
+    save_rows(rows, removed_now)
     return rows, new, failed
