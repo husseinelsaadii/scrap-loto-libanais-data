@@ -4,6 +4,9 @@ Every Lebanese Loto (6/42) result since the first draw in **September 2002**, in
 that refresh themselves after each **Monday and Thursday** draw. Clone it, `pd.read_csv` it, and
 see what 20+ years of randomness looks like.
 
+> Unofficial and not affiliated with La Libanaise des Jeux. Code is MIT; the draw data belongs to
+> its source. See [License and legal](#license-and-legal) before reusing it.
+
 <!-- HEADER:START -->
 [![Update draws](https://github.com/husseinelsaadii/scrap-loto-libanais-data/actions/workflows/update.yml/badge.svg)](https://github.com/husseinelsaadii/scrap-loto-libanais-data/actions/workflows/update.yml)
 [![CI](https://github.com/husseinelsaadii/scrap-loto-libanais-data/actions/workflows/ci.yml/badge.svg)](https://github.com/husseinelsaadii/scrap-loto-libanais-data/actions/workflows/ci.yml)
@@ -182,12 +185,33 @@ pytest
 python validate.py
 ```
 
-## ⚠️ Disclaimer
+<a id="license-and-legal"></a>
 
-This is an independent, unofficial dataset scraped from public results pages. It is not affiliated
-with La Libanaise des Jeux. Check results against [lldj.com](https://www.lldj.com) before relying
-on them. Nothing here can predict a draw: every combination has the same odds every time. Play
-for fun, and only with money you can afford to lose.
+## ⚖️ License and legal
+
+**Code: [MIT](LICENSE).** The scraper, stats, validation, tests and workflows are free to use,
+change and share.
+
+**Data: no license is granted.** The draw results are published by
+[La Libanaise des Jeux](https://www.lldj.com) (LLDJ). This repository doesn't own them and doesn't
+license them to you. Its own [Terms of Use](https://www.lldj.com/en/TermsOfUse) restrict copying
+and republishing content from lldj.com, including public or commercial use. If you reuse the data,
+check those terms yourself, and don't use it commercially without LLDJ's permission. The files here
+are shared in good faith, for personal, educational and research use, and with full attribution to
+the source.
+
+- **Not affiliated.** This is an independent, unofficial project. It isn't endorsed by, sponsored
+  by or connected to LLDJ. "Loto Libanais", "La Libanaise des Jeux" and related names and logos
+  belong to their owners and are used here only to identify the source of the data.
+- **No warranty.** The data may contain errors (see the source-data notes above). Always check
+  results against [lldj.com](https://www.lldj.com) before relying on them, and never use this
+  repository to claim a prize.
+- **Takedown.** If you represent LLDJ and want any of this content changed or removed, please
+  [open an issue](https://github.com/husseinelsaadii/scrap-loto-libanais-data/issues) and it will
+  be handled promptly.
+- **Play responsibly.** Nothing here can predict a draw: every combination has the same odds every
+  time. Lottery play is for adults (18+ in Lebanon), so play for fun and only with money you can
+  afford to lose.
 
 ---
 
