@@ -1,19 +1,19 @@
 {
   "latest_draw": {
-    "draw_number": 2472,
-    "date": "2026-12-03",
+    "draw_number": 2473,
+    "date": "2026-12-07",
     "numbers": [
-      7,
+      4,
       11,
+      20,
       21,
-      23,
-      27,
-      37
+      22,
+      30
     ],
-    "bonus": 35
+    "bonus": 32
   },
   "first_draw_date": "2002-09-12",
-  "draws": 2461,
+  "draws": 2462,
   "removed_source_duplicates": [
     {
       "draw_number": 380,
@@ -73,10 +73,10 @@
   ],
   "possible_combinations": 5245786,
   "repeated_combinations": 0,
-  "expected_repeated_pairs": 0.577,
-  "probability_of_no_repeat_so_far": 0.5615,
+  "expected_repeated_pairs": 0.5775,
+  "probability_of_no_repeat_so_far": 0.5612,
   "draws_until_50pct_chance_of_a_repeat": 2697,
-  "chi_square": 50.323,
+  "chi_square": 50.918,
   "chi_square_df": 41,
-  "chi_square_p_value": 0.1508
+  "chi_square_p_value": 0.1379
 }
