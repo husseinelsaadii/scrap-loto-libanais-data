@@ -10,11 +10,11 @@ see what 20+ years of randomness looks like.
 <!-- HEADER:START -->
 [![Update draws](https://github.com/husseinelsaadii/scrap-loto-libanais-data/actions/workflows/update.yml/badge.svg)](https://github.com/husseinelsaadii/scrap-loto-libanais-data/actions/workflows/update.yml)
 [![CI](https://github.com/husseinelsaadii/scrap-loto-libanais-data/actions/workflows/ci.yml/badge.svg)](https://github.com/husseinelsaadii/scrap-loto-libanais-data/actions/workflows/ci.yml)
-![Draws](https://img.shields.io/badge/draws-2%2C463-6366f1)
-![Latest draw](https://img.shields.io/badge/latest_draw-%232474_%C2%B7_10_Dec_2026-f97316)
+![Draws](https://img.shields.io/badge/draws-2%2C464-6366f1)
+![Latest draw](https://img.shields.io/badge/latest_draw-%232475_%C2%B7_14_Dec_2026-f97316)
 ![Repeated combinations](https://img.shields.io/badge/repeated_combinations-0-22c55e)
 
-**Latest draw — #2474 (Thursday 10 December 2026):** `01` `06` `07` `13` `37` `41` + bonus `31`
+**Latest draw — #2475 (Monday 14 December 2026):** `09` `24` `25` `31` `38` `40` + bonus `37`
 <!-- HEADER:END -->
 
 ## ⚡ Grab the data
@@ -54,14 +54,14 @@ draw_number,date,weekday,n1,n2,n3,n4,n5,n6,bonus
 <!-- STATS:START -->
 ### 🎲 Not one combination has repeated — and here's why that's normal
 
-A 6/42 draw can produce **5,245,786** different combinations. Over **2,463 real draws** (24.2 years) no 6-number combination has ever been drawn twice.
+A 6/42 draw can produce **5,245,786** different combinations. Over **2,464 real draws** (24.3 years) no 6-number combination has ever been drawn twice.
 
-That sounds astonishing, but it's the **birthday paradox** in reverse. 2,463 draws make 3,031,953 pairs of draws, and each pair matches with probability 1 in 5,245,786. That gives:
+That sounds astonishing, but it's the **birthday paradox** in reverse. 2,464 draws make 3,034,416 pairs of draws, and each pair matches with probability 1 in 5,245,786. That gives:
 
 | | |
 | --- | --- |
 | Expected number of repeated pairs so far | **0.58** |
-| Probability of *zero* repeats after 2,463 draws | **56%** |
+| Probability of *zero* repeats after 2,464 draws | **56%** |
 | Draws needed for a 50% chance of a first repeat | **2,697** (about 2.2 more years) |
 
 So a clean record is roughly a coin flip at this point. It fits a random draw, but it isn't proof on its own. The tests below are stronger evidence.
@@ -72,12 +72,12 @@ Every pair of draws compared, counting how many of the 6 main numbers they share
 
 | Numbers shared | Observed pairs | Expected if random |
 | :---: | ---: | ---: |
-| 0 | 1,124,533 | 1,125,782.4 |
-| 1 | 1,307,409 | 1,307,360.3 |
-| 2 | 511,815 | 510,687.6 |
-| 3 | 82,594 | 82,535.4 |
-| 4 | 5,471 | 5,461.9 |
-| 5 | 131 | 124.8 |
+| 0 | 1,125,492 | 1,126,697.0 |
+| 1 | 1,308,434 | 1,308,422.3 |
+| 2 | 512,228 | 511,102.5 |
+| 3 | 82,656 | 82,602.4 |
+| 4 | 5,475 | 5,466.3 |
+| 5 | 131 | 124.9 |
 | 6 | 0 | 0.6 |
 
 Example near-miss: draw #3 (26/09/2002) `04` `10` `18` `35` `36` `38` and draw #656 (12/03/2009) `04` `18` `24` `35` `36` `38`, five numbers in common.
@@ -86,13 +86,13 @@ Example near-miss: draw #3 (26/09/2002) `04` `10` `18` `35` `36` `38` and draw #
 
 ![Frequency of each number](assets/frequency.svg)
 
-Each number should appear about **352** times. A chi-square test on the 42 counts gives χ² = 50.5 with 41 degrees of freedom, **p = 0.15**. That's well within normal variation: the gaps between "hot" and "cold" numbers are what chance alone produces.
+Each number should appear about **352** times. A chi-square test on the 42 counts gives χ² = 50.1 with 41 degrees of freedom, **p = 0.16**. That's well within normal variation: the gaps between "hot" and "cold" numbers are what chance alone produces.
 
 | | Numbers |
 | --- | --- |
 | 🔥 Most drawn | **20** (397), **14** (396), **4** (385), **12** (384), **22** (384) |
-| 🧊 Least drawn | **26** (310), **31** (324), **5** (325), **36** (329), **7** (329) |
-| ⏳ Longest absent | **9** (22 draws), **38** (21 draws), **3** (18 draws), **17** (18 draws), **24** (18 draws) |
+| 🧊 Least drawn | **26** (310), **31** (325), **5** (325), **36** (329), **7** (329) |
+| ⏳ Longest absent | **3** (19 draws), **17** (19 draws), **33** (19 draws), **18** (18 draws), **26** (16 draws) |
 
 > Hot, cold and "overdue" numbers make fun trivia, but they predict nothing. The balls have no memory, and every combination has the same odds every draw.
 
