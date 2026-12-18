@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
 <style>.t{fill:#8b949e;font-size:11px}.h{fill:#8b949e;font-size:13px;font-weight:600}.g{stroke:#8b949e;stroke-opacity:.18}</style>
-<text class="h" x="44" y="22">How often each number has been drawn (2,464 draws, 2002–2026)</text>
+<text class="h" x="44" y="22">How often each number has been drawn (2,465 draws, 2002–2026)</text>
 <line class="g" x1="44" x2="884" y1="280.0" y2="280.0"/>
 <text class="t" x="38" y="284.0" text-anchor="end">0</text>
 <line class="g" x1="44" x2="884" y1="226.7" y2="226.7"/>
@@ -13,7 +13,7 @@
 <text class="t" x="38" y="70.7" text-anchor="end">400</text>
 <rect x="46.8" y="102.9" width="14.4" height="177.1" rx="2" fill="#6366f1"><title>1: drawn 332 times</title></rect>
 <text class="t" x="54.0" y="295" text-anchor="middle">1</text>
-<rect x="66.8" y="104.0" width="14.4" height="176.0" rx="2" fill="#6366f1"><title>2: drawn 330 times</title></rect>
+<rect x="66.8" y="104.0" width="14.4" height="176.0" rx="2" fill="#38bdf8"><title>2: drawn 330 times</title></rect>
 <text class="t" x="74.0" y="295" text-anchor="middle">2</text>
 <rect x="86.8" y="88.0" width="14.4" height="192.0" rx="2" fill="#6366f1"><title>3: drawn 360 times</title></rect>
 <text class="t" x="94.0" y="295" text-anchor="middle">3</text>
@@ -27,7 +27,7 @@
 <text class="t" x="174.0" y="295" text-anchor="middle">7</text>
 <rect x="186.8" y="88.5" width="14.4" height="191.5" rx="2" fill="#6366f1"><title>8: drawn 359 times</title></rect>
 <text class="t" x="194.0" y="295" text-anchor="middle">8</text>
-<rect x="206.8" y="101.3" width="14.4" height="178.7" rx="2" fill="#6366f1"><title>9: drawn 335 times</title></rect>
+<rect x="206.8" y="100.8" width="14.4" height="179.2" rx="2" fill="#6366f1"><title>9: drawn 336 times</title></rect>
 <text class="t" x="214.0" y="295" text-anchor="middle">9</text>
 <rect x="226.8" y="97.6" width="14.4" height="182.4" rx="2" fill="#6366f1"><title>10: drawn 342 times</title></rect>
 <text class="t" x="234.0" y="295" text-anchor="middle">10</text>
@@ -59,7 +59,7 @@
 <text class="t" x="494.0" y="295" text-anchor="middle">23</text>
 <rect x="506.8" y="94.9" width="14.4" height="185.1" rx="2" fill="#6366f1"><title>24: drawn 347 times</title></rect>
 <text class="t" x="514.0" y="295" text-anchor="middle">24</text>
-<rect x="526.8" y="82.7" width="14.4" height="197.3" rx="2" fill="#6366f1"><title>25: drawn 370 times</title></rect>
+<rect x="526.8" y="82.1" width="14.4" height="197.9" rx="2" fill="#6366f1"><title>25: drawn 371 times</title></rect>
 <text class="t" x="534.0" y="295" text-anchor="middle">25</text>
 <rect x="546.8" y="114.7" width="14.4" height="165.3" rx="2" fill="#38bdf8"><title>26: drawn 310 times</title></rect>
 <text class="t" x="554.0" y="295" text-anchor="middle">26</text>
@@ -81,22 +81,22 @@
 <text class="t" x="714.0" y="295" text-anchor="middle">34</text>
 <rect x="726.8" y="91.7" width="14.4" height="188.3" rx="2" fill="#6366f1"><title>35: drawn 353 times</title></rect>
 <text class="t" x="734.0" y="295" text-anchor="middle">35</text>
-<rect x="746.8" y="104.5" width="14.4" height="175.5" rx="2" fill="#38bdf8"><title>36: drawn 329 times</title></rect>
+<rect x="746.8" y="104.0" width="14.4" height="176.0" rx="2" fill="#6366f1"><title>36: drawn 330 times</title></rect>
 <text class="t" x="754.0" y="295" text-anchor="middle">36</text>
 <rect x="766.8" y="100.3" width="14.4" height="179.7" rx="2" fill="#6366f1"><title>37: drawn 337 times</title></rect>
 <text class="t" x="774.0" y="295" text-anchor="middle">37</text>
 <rect x="786.8" y="101.9" width="14.4" height="178.1" rx="2" fill="#6366f1"><title>38: drawn 334 times</title></rect>
 <text class="t" x="794.0" y="295" text-anchor="middle">38</text>
-<rect x="806.8" y="91.2" width="14.4" height="188.8" rx="2" fill="#6366f1"><title>39: drawn 354 times</title></rect>
+<rect x="806.8" y="90.7" width="14.4" height="189.3" rx="2" fill="#6366f1"><title>39: drawn 355 times</title></rect>
 <text class="t" x="814.0" y="295" text-anchor="middle">39</text>
 <rect x="826.8" y="94.4" width="14.4" height="185.6" rx="2" fill="#6366f1"><title>40: drawn 348 times</title></rect>
 <text class="t" x="834.0" y="295" text-anchor="middle">40</text>
-<rect x="846.8" y="102.9" width="14.4" height="177.1" rx="2" fill="#6366f1"><title>41: drawn 332 times</title></rect>
+<rect x="846.8" y="102.4" width="14.4" height="177.6" rx="2" fill="#6366f1"><title>41: drawn 333 times</title></rect>
 <text class="t" x="854.0" y="295" text-anchor="middle">41</text>
-<rect x="866.8" y="94.4" width="14.4" height="185.6" rx="2" fill="#6366f1"><title>42: drawn 348 times</title></rect>
+<rect x="866.8" y="93.9" width="14.4" height="186.1" rx="2" fill="#6366f1"><title>42: drawn 349 times</title></rect>
 <text class="t" x="874.0" y="295" text-anchor="middle">42</text>
-<line x1="44" x2="884" y1="92.3" y2="92.3" stroke="#eab308" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text class="t" x="884" y="86.3" text-anchor="end">expected if fair: 352</text>
+<line x1="44" x2="884" y1="92.2" y2="92.2" stroke="#eab308" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text class="t" x="884" y="86.2" text-anchor="end">expected if fair: 352</text>
 <rect x="44" y="306" width="10" height="10" rx="2" fill="#f97316"/>
 <text class="t" x="58" y="315">5 most drawn</text>
 <rect x="164" y="306" width="10" height="10" rx="2" fill="#38bdf8"/>
