@@ -1,0 +1,37 @@
+name: Publish to Hugging Face
+
+on:
+  # Commits made by the "Update draws" bot don't trigger push events,
+  # so this follows that workflow instead.
+  workflow_run:
+    workflows: ["Update draws"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write  # keyless login through Hugging Face Trusted Publishers
+
+concurrency:
+  group: publish-hf
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt "huggingface_hub>=1.19.0"
+      - run: python validate.py
+      - run: python huggingface/build.py out
+      - name: Upload
+        env:
+          HF_OIDC_RESOURCE: datasets/husseinelsaadi/loto-libanais-lebanese-lottery-draws
+        run: >
+          hf upload husseinelsaadi/loto-libanais-lebanese-lottery-draws out .
+          --repo-type dataset --commit-message "Update draws"
